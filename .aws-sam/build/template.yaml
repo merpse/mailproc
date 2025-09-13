@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Jakarta Mail Email Lambda
+Resources:
+  EmailFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.mailproc.EmailLambdaHandler::handleRequest
+      Runtime: java17
+      CodeUri: EmailFunction
+      MemorySize: 512
+      Timeout: 30
+      Policies:
+      - AWSLambdaBasicExecutionRole
+      Environment:
+        Variables:
+          SMTP_HOST: smtp.example.com
+          SMTP_PORT: 587
+          SMTP_USER: your_username
+          SMTP_PASS: your_password
+          SMTP_FROM: sender@example.com
+    Metadata:
+      SamResourceId: EmailFunction

@@ -1,12 +1,11 @@
 package com.mailproc;
 
-import com.mailproc.EmailSender;
+import java.util.Map;
 
 import com.amazonaws.services.lambda.runtime.Context;
 import com.amazonaws.services.lambda.runtime.RequestHandler;
-import jakarta.mail.MessagingException;
 
-import java.util.Map;
+import jakarta.mail.MessagingException;
 
 public class EmailLambdaHandler implements RequestHandler<Map<String, String>, String> {
     @Override
